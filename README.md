@@ -116,12 +116,26 @@ v1.2
     version-level: minor
 ```
 
+## Design
+
+The action's behavior is specified in [Versioning](docs/design/versioning.md), how the next
+version is computed, and [Tagging](docs/design/tagging.md), the tag it creates and pushes. Where
+this README and the design documents disagree, the design documents are the specification.
+
 ## Development
 
-The version logic lives in `scripts/cut-tag.sh` and is covered by a
-[bats](https://github.com/bats-core/bats-core) suite:
+The action's logic is `scripts/cut-tag.sh`. Its proofs in `proofs/` run it against local bare
+repositories, using [Prova](https://github.com/prova-rs/prova), so nothing reaches GitHub.
 
-```bash
-brew install bats-core        # or: sudo apt-get install -y bats
-bats tests/cut-tag.bats
-```
+Each normative statement in the design documents carries a `<!-- claim: id -->` anchor, and each
+proof names the claims it proves with `covers`. The design documents are declared as Prova's spec
+source in `.prova/prova.toml`, which links the documents, the claims, and the proofs into one chain.
+
+From the repository root, use the following commands:
+
+- Run the proofs: `prova`
+- List claims that no proof covers: `prova owed`
+- List proofs that no claim backs: `prova specs backfill`
+
+When you change the action's behavior, update the design document first, then the proof that
+covers the claim, then the script. The `Proofs` workflow runs the proofs on every pull request.

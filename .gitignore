@@ -8,3 +8,9 @@
 .project
 .classpath
 .settings/
+
+# Prova: `.luarc.json` holds absolute paths into this machine's prova data dir (written on any
+# run). Prova's run state under `.prova/` ignores itself; the manifest there is tracked.
+/.luarc.json
+.prova/var/
+.last-failed.json
